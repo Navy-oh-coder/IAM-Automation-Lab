@@ -1,0 +1,56 @@
+title On-boarding Employee
+flowchart TB
+ subgraph stage1["<b>300 - Pre-Onboarding</b><br><span style=font-size:12px>7 Days Before Start Date</span>"]
+    direction LR
+        s1icon["⚙️"]
+        s1cond["<b>CONDITIONS</b><br>━━━━━━━━━━━━━<br>🔹 Run 7 days before<br>EmployeeStartDate<br><br>"]
+        s1tasks["<b>TASKS</b><br>━━━━━━━━━━━━━<br>1️⃣ Send email to manager<br>2️⃣ Request group membership and any special requests<br>"]
+  end
+ subgraph stage2["<b>400 - Onboard Employee</b><br><span style=font-size:12px>On Start Date</span>"]
+    direction LR
+        s2icon["⚙️"]
+        s2cond["<b>CONDITIONS</b><br>━━━━━━━━━━━━━<br>🔹 Run on EmployeeStartDate<br><br>"]
+        s2tasks@{ label: "<b>TASKS</b><br>━━━━━━━━━━━━━<br> <p style=\"margin:0in;font-size:11.0pt\">1️⃣ Create Entra ID account<br><span style=\"font-size:\">2️⃣ Assign username and email address<br></span><span style=\"font-size:\">3️⃣ Generate TAP<br></span><span style=\"font-size:\">4️⃣ Populate Job Title, Department &amp; Manager attributes<br></span><span style=\"font-size:\">5️⃣ Populate Office and Company attributes<br></span><span style=\"font-size:\">6️⃣ Add to Microsoft 365 Groups<br></span><span style=\"font-size:\">7️⃣ Add to Distribution Lists &amp; Shared Mailboxes<br></span><span style=\"font-size:\">8️⃣ Send welcome email to employee<br></span><span style=\"font-size:\">9️⃣ Send completion notification to manager &amp; IT</span></p>" }
+  end
+ subgraph stage3["<b>500 - Post-Onboarding</b><br><span style=font-size:12px>30 Days After Start Date</span>"]
+    direction LR
+        s3icon["⚙️"]
+        s3cond["<b>CONDITIONS</b><br>━━━━━━━━━━━━━<br>🔹 Run 30 days after<br>EmployeeStartDate<br>"]
+        s3tasks@{ label: "<b>TASKS</b><br>━━━━━━━━━━━━━<br><span style='font-family:'>1️⃣</span>Send reminder to manager<br><span style='font-family:'>2️⃣</span>Any missing access or onboarding feedback" }
+  end
+    s1icon --> s1cond
+    s1cond --> s1tasks
+    s2icon --> s2cond
+    s2cond --> s2tasks
+    s3icon --> s3cond
+    s3cond --> s3tasks
+    timeline["🔄 LIFECYCLE WORKFLOW TIMELINE"] --> stage1
+    stage1 --> stage2
+    stage2 --> stage3
+    stage3 --> endstate@{ label: "<b>✓ END STATE</b><br>━━━━━━━━━━━━━━━━━━━━━<br><span style=\"font-weight:\">🔹</span>Employee fully onfboarded<br><span style=\"font-weight:\">🔹</span>Requested access granted<br><span style=\"font-weight:\">🔹</span>Licences assigned through group membership<br><span style=\"font-weight:\">🔹</span>Audit completed" } & systems["<b>SYSTEMS USED</b><br>━━━━━━━━━━━━━━━━━━━━━<br>🔹 Microsoft Entra ID<br>🔹 Azure Logic App<br>🔹 PowerShell<br>🔹 Exchange Online"]
+
+    s2tasks@{ shape: rect}
+    s3tasks@{ shape: rect}
+    endstate@{ shape: rect}
+     s1icon:::icon
+     s1cond:::conditions
+     s1tasks:::tasks
+     s2icon:::icon
+     s2cond:::conditions
+     s2tasks:::tasks
+     s3icon:::icon
+     s3cond:::conditions
+     s3tasks:::tasks
+     timeline:::timeline
+     stage1:::stageBox
+     stage2:::stageBox
+     stage3:::stageBox
+     endstate:::endBox
+     systems:::sysBox
+    classDef timeline fill:#0078d4,stroke:#005a9e,color:#fff,font-weight:bold
+    classDef stageBox fill:#f0f6ff,stroke:#0078d4,stroke-width:2px,color:#000
+    classDef conditions fill:#fff4ce,stroke:#ffc107,stroke-width:1.5px,color:#000
+    classDef tasks fill:#e8f5e9,stroke:#4caf50,stroke-width:1.5px,color:#000
+    classDef endBox fill:#e8f5e9,stroke:#4caf50,stroke-width:2px,color:#000,font-weight:bold
+    classDef sysBox fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px,color:#000
+    classDef icon fill:none,stroke:none,color:#0078d4
