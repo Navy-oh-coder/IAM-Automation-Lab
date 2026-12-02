@@ -1,0 +1,84 @@
+title Off-boarding Employee
+%%{init: {
+  "flowchart": {
+    "nodeSpacing": 60,
+    "rankSpacing": 80,
+    "diagramPadding": 20,
+    "useMaxWidth": false,
+    "htmlLabels": true
+  },
+  "themeVariables": {
+    "fontSize": "14px"
+  }
+}}%%
+
+flowchart TB
+
+    subgraph stage1["<b>300 - Pre-Offboarding</b><br/>7 Days Before Leave Date"]
+        direction LR
+        s1icon["⚙️"]
+        s1cond["<div style='width:170px;text-align:center'><b>CONDITIONS</b><br/>━━━━━━━━━━━━━<br/>🔹 Run 7 days before<br/>EmployeeLeaveDate</div>"]
+        s1tasks["<div style='width:230px;text-align:left'><b>TASKS</b><br/>━━━━━━━━━━━━━<br/>1️⃣ Send email to manager &amp; workplace<br/>2️⃣ Confirm offboarding, retention &amp; access requirements</div>"]
+
+        s1icon --> s1cond
+        s1cond --> s1tasks
+    end
+
+    subgraph stage2["<b>400 - Offboard Employee</b><br/>On Leave Date"]
+        direction LR
+        s2icon["⚙️"]
+        s2cond["<div style='width:170px;text-align:center'><b>CONDITIONS</b><br/>━━━━━━━━━━━━━<br/>🔹 Run on<br/>EmployeeLeaveDate</div>"]
+        s2tasks["<div style='width:280px;text-align:left'><b>TASKS</b><br/>━━━━━━━━━━━━━<br/>1️⃣ Execute Azure Logic App<br/>2️⃣ Convert mailbox to shared mailbox<br/>3️⃣ Configure Out of Office message<br/>4️⃣ Remove mail-enabled groups<br/>5️⃣ Generate audit record<br/>6️⃣ Disable Entra ID account<br/>7️⃣ Revoke active sessions<br/>8️⃣ Remove all groups<br/>9️⃣ Send manager &amp; IT notification</div>"]
+
+        s2icon --> s2cond
+        s2cond --> s2tasks
+    end
+
+    subgraph stage3["<b>500 - Post-Offboarding</b><br/>30 Days After Leave Date"]
+        direction LR
+        s3icon["⚙️"]
+        s3cond["<div style='width:170px;text-align:center'><b>CONDITIONS</b><br/>━━━━━━━━━━━━━<br/>🔹 Run 30 days after<br/>EmployeeLeaveDate</div>"]
+        s3tasks["<div style='width:250px;text-align:left'><b>TASKS</b><br/>━━━━━━━━━━━━━<br/>5️⃣ Send reminder email to manager regarding the 30-day OneDrive retention policy</div>"]
+
+        s3icon --> s3cond
+        s3cond --> s3tasks
+    end
+
+    timeline["🔄 LIFECYCLE WORKFLOW TIMELINE"]
+
+    endstate["<b>✓ END STATE</b><br/>━━━━━━━━━━━━━━━━━━━━━<br/>Employee fully offboarded<br/>All access removed<br/>Mailbox retained per policy<br/>Licences reclaimed as they are group assigned<br/>Audit completed"]
+
+    systems["<b>SYSTEMS USED</b><br/>━━━━━━━━━━━━━━━━━━━━━<br/>🔹 Microsoft Entra ID<br/>🔹 Azure Logic App<br/>🔹 PowerShell<br/>🔹 Exchange Online"]
+
+    timeline --> stage1
+    stage1 --> stage2
+    stage2 --> stage3
+    stage3 --> endstate
+    stage3 --> systems
+
+    s1icon:::icon
+    s1cond:::conditions
+    s1tasks:::tasks
+
+    s2icon:::icon
+    s2cond:::conditions
+    s2tasks:::tasks
+
+    s3icon:::icon
+    s3cond:::conditions
+    s3tasks:::tasks
+
+    timeline:::timeline
+    stage1:::stageBox
+    stage2:::stageBox
+    stage3:::stageBox
+    endstate:::endBox
+    systems:::sysBox
+
+    classDef timeline fill:#0078d4,stroke:#005a9e,color:#fff,font-weight:bold,font-size:14px,padding:12px
+    classDef stageBox fill:#f0f6ff,stroke:#0078d4,stroke-width:2px,color:#000,padding:15px
+    classDef conditions fill:#fff4ce,stroke:#ffc107,stroke-width:1.5px,color:#000,padding:12px
+    classDef tasks fill:#e8f5e9,stroke:#4caf50,stroke-width:1.5px,color:#000,padding:12px
+    classDef endBox fill:#e8f5e9,stroke:#4caf50,stroke-width:2px,color:#000,font-weight:bold,padding:12px
+    classDef sysBox fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px,color:#000,padding:12px
+    classDef icon fill:none,stroke:none,color:#0078d4
